@@ -8,7 +8,7 @@ import { LoginRequest, LoginResponse } from '../models/auth.models';
 })
 export class AuthService {
   private http = inject(HttpClient);
-  private readonly API_URL = 'http://localhost:5163/api'; // ← your port
+  private readonly API_URL = 'http://localhost:5034/api'; // ← your port
   private readonly TOKEN_KEY = 'auth_token';
 
   login(request: LoginRequest): Observable<LoginResponse> {
