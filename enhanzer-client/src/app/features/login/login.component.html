@@ -1,1 +1,42 @@
-<p>login.component works!</p>
+<div class="login-container">
+    <div class="login-card">
+        <h1>Hi</h1>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Email</mat-label>
+                <mat-icon matPrefix>mail_outline</mat-icon>
+                <input matInput type="email" formControlName="email" />
+                @if (loginForm.controls.email.hasError('required')) {
+                <mat-error>Email is required</mat-error>
+                } @else if (loginForm.controls.email.hasError('email')) {
+                <mat-error>Enter a valid email</mat-error>
+                }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Password</mat-label>
+                <mat-icon matPrefix>vpn_key</mat-icon>
+                <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="password" />
+                <button mat-icon-button matSuffix type="button" (click)="hidePassword.set(!hidePassword())">
+                    <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+                </button>
+                @if (loginForm.controls.password.hasError('required')) {
+                <mat-error>Password is required</mat-error>
+                }
+            </mat-form-field>
+
+            @if (errorMessage()) {
+            <p class="error-banner">{{ errorMessage() }}</p>
+            }
+
+            <button mat-flat-button color="primary" class="login-btn" type="submit" [disabled]="loading()">
+                @if (loading()) {
+                <mat-spinner diameter="20" />
+                } @else {
+                LOGIN
+                }
+            </button>
+        </form>
+    </div>
+</div>
