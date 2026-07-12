@@ -45,7 +45,7 @@ builder.Services.AddCors(options =>
 var app = builder.Build();
 
 app.UseCors("AllowAngular");
-app.UseAuthentication(); // Must come BEFORE UseAuthorization
+app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 

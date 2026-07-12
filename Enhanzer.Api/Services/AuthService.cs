@@ -1,6 +1,7 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using System.Text.Json;
 using Enhanzer.Api.Data;
 using Enhanzer.Api.Models.DTOs;
 using Enhanzer.Api.Models.Entities;
@@ -38,14 +39,18 @@ public class AuthService : IAuthService
             }
         };
 
-        var response = await _httpClient.PostAsJsonAsync(
+        var json = JsonSerializer.Serialize(payload);
+        var content = new StringContent(json, Encoding.UTF8, "application/json");
+        var response = await _httpClient.PostAsync(
             "https://ez-staging-api.azurewebsites.net/api/External_Api/POS_Api/Invoke",
-            payload);
+            content);
 
         if (!response.IsSuccessStatusCode) return null;
 
         var apiResponse = await response.Content
             .ReadFromJsonAsync<EnhanzerApiResponse>();
+
+        var rawJson = await response.Content.ReadAsStringAsync();
 
         if (apiResponse?.Status_Code != 200) return null;
         if (apiResponse.Response_Body is null || apiResponse.Response_Body.Count == 0) 

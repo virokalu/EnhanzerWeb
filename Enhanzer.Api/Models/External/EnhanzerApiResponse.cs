@@ -11,6 +11,7 @@ public class ResponseBody
 {
     public string User_Code { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
+    public string Doc_Msg { get; set; } = string.Empty;
     public List<UserLocation> User_Locations { get; set; } = [];
 }
 
