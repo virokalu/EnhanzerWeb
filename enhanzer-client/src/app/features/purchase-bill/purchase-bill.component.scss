@@ -1,0 +1,62 @@
+.page {
+    padding: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.bill-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.readonly-field {
+    display: flex;
+    flex-direction: column;
+
+    .label {
+        font-size: 0.75rem;
+        color: #666;
+    }
+
+    .value {
+        font-weight: 600;
+    }
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 1rem;
+
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.items-table {
+    width: 100%;
+}
+
+.summary {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, .08);
+    height: fit-content;
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        padding: .4rem 0;
+    }
+}
